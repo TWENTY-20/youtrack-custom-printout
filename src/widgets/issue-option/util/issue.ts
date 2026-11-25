@@ -4,6 +4,7 @@ import {PdfConfiguration} from "../entities/util.ts";
 import {formatDistanceToNow} from "date-fns";
 import {de} from "date-fns/locale/de";
 import {enUS} from "date-fns/locale/en-US";
+import type {TFunction} from "i18next";
 
 export const USER_FIELDS = "id,fullName"
 export const ATTACHMENTS_FIELDS = "id,name,base64Content,mimeType"
@@ -16,7 +17,7 @@ export function fetchIssue(id: string): Promise<Issue> {
     return host.fetchYouTrack(`issues/${id}?fields=${ISSUE_FIELDS}`)
 }
 
-export function parseIssue(issue: Issue, config: PdfConfiguration, t: (s: string) => string): PdfConfiguration {
+export function parseIssue(issue: Issue, config: PdfConfiguration, t: TFunction): PdfConfiguration {
     const lang = YTApp.locale === 'de' ? 'de-DE' : 'en-US'
     const locale = YTApp.locale === 'de' ? de : enUS
     const baseUrl = new URL(YTApp.me.avatarUrl).origin
@@ -33,8 +34,8 @@ export function parseIssue(issue: Issue, config: PdfConfiguration, t: (s: string
         customFields: issue.customFields,
         idReadable: issue.idReadable,
         issueUrl: issueUrl,
-        header_left: `${t('createdBy')} ${issue.reporter.fullName} ${t('vor')}${formatDistanceToNow(new Date(issue.created), {locale: locale})} ${t('ago')}`,
-        header_center: `${t('updatedBy')} ${issue.updater.fullName} ${t('vor')}${formatDistanceToNow(new Date(issue.updated), {locale: locale})} ${t('ago')}`,
+        header_left: `${t('createdBy')} ${issue.reporter.fullName} ${t('timeAgo', {time: formatDistanceToNow(new Date(issue.created), {locale: locale})})}`,
+        header_center: `${t('updatedBy')} ${issue.updater.fullName} ${t('timeAgo', {time: formatDistanceToNow(new Date(issue.updated), {locale: locale})})}`,
         header_right: new Date().toLocaleString(lang, {year: 'numeric', month: 'long', day: 'numeric'} as Intl.DateTimeFormatOptions),
     };
 }

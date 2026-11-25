@@ -16,7 +16,7 @@ export default defineConfig(({mode}) => {
                     name: "backend",
                     fileName: "backend.js"
                 },
-                rollupOptions: {
+                rolldownOptions: {
                     output: {
                         entryFileNames: "backend.js",
                         dir: "build"
@@ -51,7 +51,7 @@ export default defineConfig(({mode}) => {
             sourcemap: true,
             target: ['es2022'],
             assetsDir: 'widgets/assets',
-            rollupOptions: {
+            rolldownOptions: {
                 input: {
                     // List every widget entry point here
                     fullPage: 'src/widgets/issue-option/index.html',

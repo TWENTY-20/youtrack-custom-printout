@@ -38,7 +38,6 @@
   "days": "days",
   "hours": "hours",
   "minutes": "minutes",
-  "vor": "",
-  "ago": "ago"
+  "timeAgo": "{{time}} ago"
 }
 
